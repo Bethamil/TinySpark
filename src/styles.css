@@ -51,8 +51,8 @@ button:disabled { cursor: default; }
 
 .round-control {
   display: grid;
-  width: 3.5rem;
-  height: 3.5rem;
+  width: 4rem;
+  height: 4rem;
   place-items: center;
   border: 3px solid rgba(255, 255, 255, .9);
   border-radius: 1.15rem;
@@ -129,7 +129,7 @@ button:disabled { cursor: default; }
 .learn-card:active { transform: translateY(5px); box-shadow: 0 3px 0 rgba(43, 116, 157, .13); }
 
 .mode-tab {
-  min-height: 3.55rem;
+  min-height: 4rem;
   flex: 1;
   border-radius: 1rem;
   font-family: var(--font-display);

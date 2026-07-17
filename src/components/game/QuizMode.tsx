@@ -64,7 +64,7 @@ export function QuizMode({ rounds, soundEnabled, reducedMotion, onComplete, onRe
       <AnimatePresence mode="wait">
         <motion.div key={round.id} initial={reducedMotion ? false : { opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} exit={reducedMotion ? undefined : { opacity: 0, x: -40 }} className="mt-5">
           <div className="relative rounded-[2.25rem] border-4 border-white/90 bg-white/78 p-5 text-center shadow-cloud backdrop-blur-lg sm:p-8">
-            <button type="button" className="absolute top-3 right-3 grid h-13 w-13 place-items-center rounded-full bg-sky-soft text-2xl shadow-toy-sm focus-ring" onClick={() => void playLearningAudio(round.speech, round.audioSrc, soundEnabled)} aria-label="Vraag nog een keer horen">🔊</button>
+            <button type="button" className="absolute top-3 right-3 grid h-16 w-16 place-items-center rounded-full bg-sky-soft text-2xl shadow-toy-sm focus-ring" onClick={() => void playLearningAudio(round.speech, round.audioSrc, soundEnabled)} aria-label="Vraag nog een keer horen">🔊</button>
             <span className="mb-1 block text-3xl" aria-hidden="true">✨</span>
             <h2 id="quiz-prompt" className="pr-10 font-display text-3xl font-bold text-sky-deep sm:pr-0 sm:text-5xl">{round.prompt}</h2>
           </div>
