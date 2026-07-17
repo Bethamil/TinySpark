@@ -1,6 +1,8 @@
 import type { ComponentType } from 'react'
 
-export type GameId = 'kleuren' | 'dieren' | 'cijfers' | 'sommen' | 'alfabet'
+export type GameId = 'kleuren' | 'dieren' | 'cijfers' | 'sommen' | 'alfabet' | 'vormen'
+
+export type ShapeKind = 'circle' | 'square' | 'triangle' | 'rectangle' | 'star' | 'heart'
 
 export type GameVisual =
   | { kind: 'color'; value: string; accent?: string }
@@ -8,6 +10,7 @@ export type GameVisual =
   | { kind: 'number'; value: number; object?: string }
   | { kind: 'letter'; value: string; example: string; emoji: string }
   | { kind: 'objects'; left: number; right: number; operator: '+' | '−'; object: string }
+  | { kind: 'shape'; value: ShapeKind; color: string; shadow: string }
 
 export interface LearningItem {
   id: string

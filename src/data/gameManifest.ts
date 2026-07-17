@@ -26,6 +26,11 @@ export const gameManifest: GameManifestItem[] = [
     theme: { accent: '#f15bb5', accentDark: '#c8338e', surface: '#ffe8f5', glow: '#ffb4dc' },
     load: () => import('../features/alphabet/module'),
   },
+  {
+    id: 'vormen', title: 'Vormen', description: 'Ontdek cirkels, sterren en meer!', emoji: '🔷',
+    theme: { accent: '#6a8cff', accentDark: '#3f5ec4', surface: '#eef1ff', glow: '#c7d1ff' },
+    load: () => import('../features/shapes/module'),
+  },
 ]
 
 const gameCache = new Map<GameId, Promise<GameModule>>()
