@@ -14,11 +14,11 @@ TinySpark bevat korte, naar mono MP3 geconverteerde fragmenten. De bronopnames z
 | `eend-v2.mp3` | [Mallard (Anas platyrhynchos)](https://commons.wikimedia.org/wiki/File:Mallard_(Anas_platyrhynchos)_(W1CDR0001518_BD17).ogg), veldopname van een vrouwtjeseend | Aubrey John Williams / The British Library Board | CC BY-SA 4.0 |
 | `leeuw.mp3` | [Lion raring-sound1TamilNadu178.ogg](https://commons.wikimedia.org/wiki/File:Lion_raring-sound1TamilNadu178.ogg) | Info-farmer | Publiek domein |
 | `olifant.mp3` | [Elephant voice - trumpeting.ogg](https://commons.wikimedia.org/wiki/File:Elephant_voice_-_trumpeting.ogg) | Info-farmer | CC0 |
-| `kikker.mp3` | [Frog sounds.ogg](https://commons.wikimedia.org/wiki/File:Frog_sounds.ogg) | Hughesdarren | CC BY-SA 4.0 |
+| `kikker-v2.mp3` | [Single Frog Croak.oga](https://commons.wikimedia.org/wiki/File:Single_Frog_Croak.oga), korte herkenbare kwaakken | MichaeltheFox8621 | CC BY-SA 4.0 |
 | `aap.mp3` | [Vervet Monkey](https://commons.wikimedia.org/wiki/File:Vervet_Monkey_(Chlorocebus_pygerythrus)_(W_CERCOPITHECUS_AETHIOPS_R2_C2).ogg) | Tierstimmenarchiv | CC BY 4.0 |
 | `vogel.mp3` | [Bird singing.ogg](https://commons.wikimedia.org/wiki/File:Bird_singing.ogg) | jc | Publiek domein |
 | `bij.mp3` | [BumbleBee1.ogg](https://commons.wikimedia.org/wiki/File:BumbleBee1.ogg) | Etan J. Tal | CC BY-SA 4.0 |
 | `uil.mp3` | [Barred Owl, Yellowstone National Park.oga](https://commons.wikimedia.org/wiki/File:Barred_Owl,_Yellowstone_National_Park.oga) | National Park Service | Publiek domein |
-| `muis-v2.mp3` | [Harmonic vocalization from a male BTBR mouse pup](https://commons.wikimedia.org/wiki/File:Unusual-Repertoire-of-Vocalizations-in-the-BTBR-T%2BtfJ-Mouse-Model-of-Autism-pone.0003067.s003.ogg), echte ultrasone muizenvocalisatie vertraagd naar hoorbaar bereik | Scattoni, Gandhy, Ricceri en Crawley | CC BY 2.5 |
+| `muis-v3.mp3` | [Mouse Squeaks](https://freesound.org/people/shyguy014/sounds/463789/), veldopname van echte muizenpiepen | shyguy014 | CC0 |
 
 De Creative Commons-licentieteksten staan op [creativecommons.org](https://creativecommons.org/licenses/).

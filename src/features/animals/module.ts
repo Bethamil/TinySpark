@@ -1,15 +1,32 @@
 import { makeOptions, takeRounds } from '../../lib/quiz'
 import type { GameModule, LearningItem, QuizRound } from '../../types/game'
 
+interface AnimalItem extends LearningItem {
+  article: 'de' | 'het'
+}
+
 const animalData = [
-  ['hond', 'Hond', '🐶'], ['kat', 'Kat', '🐱'], ['koe', 'Koe', '🐮'], ['schaap', 'Schaap', '🐑'],
-  ['paard', 'Paard', '🐴'], ['varken', 'Varken', '🐷'], ['kip', 'Kip', '🐔'], ['eend', 'Eend', '🦆', 'eend-v2'],
-  ['leeuw', 'Leeuw', '🦁'], ['olifant', 'Olifant', '🐘'], ['kikker', 'Kikker', '🐸'], ['aap', 'Aap', '🐵'],
-  ['vogel', 'Vogel', '🐦'], ['bij', 'Bij', '🐝'], ['uil', 'Uil', '🦉'], ['muis', 'Muis', '🐭', 'muis-v2'],
+  ['hond', 'de', 'Hond', '🐶'],
+  ['kat', 'de', 'Kat', '🐱'],
+  ['koe', 'de', 'Koe', '🐮'],
+  ['schaap', 'het', 'Schaap', '🐑'],
+  ['paard', 'het', 'Paard', '🐴'],
+  ['varken', 'het', 'Varken', '🐷'],
+  ['kip', 'de', 'Kip', '🐔'],
+  ['eend', 'de', 'Eend', '🦆', 'eend-v2'],
+  ['leeuw', 'de', 'Leeuw', '🦁'],
+  ['olifant', 'de', 'Olifant', '🐘'],
+  ['kikker', 'de', 'Kikker', '🐸', 'kikker-v2'],
+  ['aap', 'de', 'Aap', '🐵'],
+  ['vogel', 'de', 'Vogel', '🐦'],
+  ['bij', 'de', 'Bij', '🐝'],
+  ['uil', 'de', 'Uil', '🦉'],
+  ['muis', 'de', 'Muis', '🐭', 'muis-v3'],
 ] as const
 
-export const animals: LearningItem[] = animalData.map(([id, label, emoji, audioId]) => ({
+export const animals: AnimalItem[] = animalData.map(([id, article, label, emoji, audioId]) => ({
   id,
+  article,
   label,
   speech: `Dit is een ${label.toLowerCase()}`,
   visual: { kind: 'image', src: `/animals/${id}.webp`, fallback: emoji },
@@ -19,8 +36,8 @@ export const animals: LearningItem[] = animalData.map(([id, label, emoji, audioI
 export function createAnimalRounds(count = 5, random: () => number = Math.random): QuizRound[] {
   return takeRounds(animals, count, random).map((correct, index) => ({
     id: `dier-${index}-${correct.id}`,
-    prompt: index % 2 === 0 ? 'Welk dier hoor je?' : `Waar is de ${correct.label.toLowerCase()}?`,
-    speech: index % 2 === 0 ? 'Luister goed. Welk dier hoor je?' : `Tik op de ${correct.label.toLowerCase()}`,
+    prompt: index % 2 === 0 ? 'Welk dier hoor je?' : `Waar is ${correct.article} ${correct.label.toLowerCase()}?`,
+    speech: index % 2 === 0 ? 'Luister goed. Welk dier hoor je?' : `Tik op ${correct.article} ${correct.label.toLowerCase()}`,
     audioSrc: index % 2 === 0 ? correct.audioSrc : undefined,
     options: makeOptions(animals, correct, random),
     correctId: correct.id,
