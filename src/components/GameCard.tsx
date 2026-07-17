@@ -23,7 +23,7 @@ export function GameCard({ game, stars, index, reducedMotion }: GameCardProps) {
         <span className="absolute -right-8 -top-8 h-30 w-30 rounded-full bg-[var(--game-glow)] opacity-70 transition-transform duration-500 group-hover:scale-125" />
         <span className="relative grid h-22 w-22 place-items-center rounded-[1.65rem] border-4 border-white/75 bg-[var(--game-accent)] text-5xl shadow-toy sm:h-26 sm:w-26 sm:text-6xl" aria-hidden="true">{game.emoji}</span>
         <span className="relative min-w-0 flex-1">
-          <span className="block font-display text-2xl font-bold text-sky-deep sm:text-3xl">{game.title}</span>
+          <span className="block font-display text-2xl font-bold text-sky-deep">{game.title}</span>
           <span className="mt-1 block text-sm font-extrabold leading-snug text-ink/65 sm:text-base">{game.description}</span>
           <span className="mt-3 flex items-center gap-1 text-lg" aria-label={`${stars} sterren verdiend`}>
             {[1, 2, 3].map((star) => <span key={star} className={star <= stars ? '' : 'grayscale opacity-25'}>⭐</span>)}

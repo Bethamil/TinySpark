@@ -40,7 +40,7 @@ export function HomePage() {
         </div>
         <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-6">
           {gameManifest.map((game, index) => (
-            <div key={game.id} className={index < 2 ? 'lg:col-span-3' : 'lg:col-span-2'}>
+            <div key={game.id} className="lg:col-span-3 xl:col-span-2">
               <GameCard game={game} stars={progress.games[game.id]?.stars ?? 0} index={index} reducedMotion={reducedMotion} />
             </div>
           ))}
