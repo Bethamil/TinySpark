@@ -23,9 +23,16 @@ export function GameShell({ game }: GameShellProps) {
     void playLearningAudio(item.speech ?? item.label, item.audioSrc, progress.settings.soundEnabled)
   }
 
-  function startQuiz() {
+  function startLearning() {
     stopAudio()
-    setRounds(game.createRounds(5))
+    setMode('learn')
+  }
+
+  function startQuiz() {
+    const nextRounds = game.createRounds(5)
+    const first = nextRounds[0]
+    if (first) void playLearningAudio(first.speech, first.audioSrc, progress.settings.soundEnabled)
+    setRounds(nextRounds)
     setRoundKey((key) => key + 1)
     setMode('quiz')
   }
@@ -47,7 +54,7 @@ export function GameShell({ game }: GameShellProps) {
           </div>
         </div>
         <div className="relative mt-4 flex rounded-[1.4rem] bg-white/60 p-1.5" role="tablist" aria-label="Spelmodus">
-          <button type="button" role="tab" aria-selected={mode === 'learn'} className={`mode-tab focus-ring ${mode === 'learn' ? 'mode-tab-active' : ''}`} onClick={() => setMode('learn')}>👀 Ontdekken</button>
+          <button type="button" role="tab" aria-selected={mode === 'learn'} className={`mode-tab focus-ring ${mode === 'learn' ? 'mode-tab-active' : ''}`} onClick={startLearning}>👀 Ontdekken</button>
           <button type="button" role="tab" aria-selected={mode === 'quiz'} className={`mode-tab focus-ring ${mode === 'quiz' ? 'mode-tab-active' : ''}`} onClick={startQuiz}>🚀 Quiz</button>
         </div>
       </section>
@@ -55,7 +62,7 @@ export function GameShell({ game }: GameShellProps) {
       {mode === 'learn' ? (
         <LearnMode items={game.items} reducedMotion={reducedMotion} onPlay={playItem} onStartQuiz={startQuiz} VisualComponent={game.VisualComponent} />
       ) : (
-        <QuizMode key={roundKey} rounds={rounds} soundEnabled={progress.settings.soundEnabled} reducedMotion={reducedMotion} onComplete={(score) => recordScore(game.id, score)} onRestart={startQuiz} onLearn={() => setMode('learn')} VisualComponent={game.VisualComponent} />
+        <QuizMode key={roundKey} rounds={rounds} soundEnabled={progress.settings.soundEnabled} reducedMotion={reducedMotion} onComplete={(score) => recordScore(game.id, score)} onRestart={startQuiz} onLearn={startLearning} VisualComponent={game.VisualComponent} />
       )}
     </div>
   )

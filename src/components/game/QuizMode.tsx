@@ -26,8 +26,9 @@ export function QuizMode({ rounds, soundEnabled, reducedMotion, onComplete, onRe
   const round = rounds[roundIndex]
 
   useEffect(() => {
-    if (round) void playLearningAudio(round.speech, round.audioSrc, soundEnabled)
-  }, [round, soundEnabled])
+    // GameShell starts the first question during the actual user gesture.
+    if (roundIndex > 0 && round) void playLearningAudio(round.speech, round.audioSrc, soundEnabled)
+  }, [round, roundIndex, soundEnabled])
 
   function handleAnswer(id: string) {
     if (locked || !round) return
